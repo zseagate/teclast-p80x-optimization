@@ -15,7 +15,7 @@ over USB debugging; no firmware flashing, no root.
 | 点播 | **TVBox4.1+**（`com.tvbox.android44`）— 暴风资源（MacCMS，HTTPS 直连源） |
 | 直播 | **FongMi 影视 5.9.0**（`com.fongmi.android.tv`）— 本地化直播源（1899 频道 / 47 组） |
 | 直播源加载 | FongMi **自带服务器 `/file/` 端点**读 `/sdcard/Download/` 本地文件，无需外部回环服务 |
-| 附加应用 | 阿B听书 v1.2.2（B 站有声小说播放器） |
+| 附加应用 | 阿B听书 v1.2.2（B 站有声小说播放器）；COOL Radio（个人电台播放器，公开订阅 <https://cooltv.top/radio_public.json>，见 [`docs/07-cool-radio.md`](docs/07-cool-radio.md)） |
 | 网络 | WiFi 链路不稳定（1↔13Mbps 波动），已诊断定位为物理链路问题，非配置问题 |
 | 系统状态 | 无 root、SELinux Enforcing、未改动 `/system`（全程可逆） |
 
@@ -122,6 +122,7 @@ file:///sdcard/Download/live.txt
 - [`docs/04-live-fongmi-file.md`](docs/04-live-fongmi-file.md) — 直播部署（FongMi + `/file/` 本地文件，**重启持久**）
 - [`docs/05-wifi-diagnosis.md`](docs/05-wifi-diagnosis.md) — WiFi 链路诊断（1↔13Mbps 波动 / NO_INTERNET 循环）
 - [`docs/06-changes-and-recovery.md`](docs/06-changes-and-recovery.md) — 变更清单与可逆恢复
+- [`docs/07-cool-radio.md`](docs/07-cool-radio.md) — COOL Radio 公开订阅（全平台个人电台播放器）
 
 ## 脚本
 
@@ -131,6 +132,18 @@ file:///sdcard/Download/live.txt
 | [`scripts/push_live_sources.ps1`](scripts/push_live_sources.ps1) | 将直播源推送到 `/sdcard/Download/` 并验证 `/file/` 端点 |
 | [`scripts/txt2m3u.ps1`](scripts/txt2m3u.ps1) | TVBox 直播 txt → 标准 M3U 转换 |
 | [`scripts/verify_file_endpoint.ps1`](scripts/verify_file_endpoint.ps1) | 验证 FongMi `/file/` 端点可服务本地直播源 |
+
+## 附加应用公开订阅（COOL Radio）
+
+**COOL Radio** 已正式上架中国大陆区 App Store——为个人网络电台与播客打造的独立播放器，
+原生苹果风格，无广告、无需注册登录。App 本身不内置电台源（首次打开页面为空属正常现象），
+导入公开订阅即可收听：
+
+- 📻 公开订阅：<https://cooltv.top/radio_public.json>（JSON，本站维护，1600+ 台，支持多线路 / EPG / 定时更新）
+- 📖 详细教程与订阅格式：<https://cooltv.top/support.html>
+- 📲 全平台：iOS（App Store / TestFlight）、Android（含安卓电视 / 电视盒子）、Mac、Windows，下载页：<https://cooltv.top/app/>
+
+> COOL Radio 安卓版可直接装到本仓库的安卓平板上作为附加应用；见 [`docs/07-cool-radio.md`](docs/07-cool-radio.md)。
 
 ## 配套项目
 
