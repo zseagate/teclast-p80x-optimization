@@ -139,11 +139,13 @@ file:///sdcard/Download/live.txt
 原生苹果风格，无广告、无需注册登录。App 本身不内置电台源（首次打开页面为空属正常现象），
 导入公开订阅即可收听：
 
-- 📻 公开订阅：<https://cooltv.top/radio_public.json>（JSON，本站维护，1600+ 台，支持多线路 / EPG / 定时更新）
+- 📻 公开订阅：<https://cooltv.top/radio_public.json>（JSON，COOL Radio 官方站点维护，1600+ 台，支持多线路 / EPG / 定时更新）
 - 📖 详细教程与订阅格式：<https://cooltv.top/support.html>
 - 📲 全平台：iOS（App Store / TestFlight）、Android（含安卓电视 / 电视盒子）、Mac、Windows，下载页：<https://cooltv.top/app/>
 
-> COOL Radio 安卓版可直接装到本仓库的安卓平板上作为附加应用；见 [`docs/07-cool-radio.md`](docs/07-cool-radio.md)。
+> **来源**：订阅地址由 COOL Radio 官方站点 cooltv.top 自行维护并发布，本仓库仅收录引用，
+> 不参与订阅内容的编写、维护与更新。COOL Radio 安卓版可直接装到本仓库的安卓平板上作为附加应用；
+> 见 [`docs/07-cool-radio.md`](docs/07-cool-radio.md)。
 
 ## 配套项目
 
