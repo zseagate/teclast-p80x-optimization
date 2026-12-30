@@ -6,7 +6,14 @@
 ## 来源与规模
 
 - 来源：TiviMate 播放列表 `merged.m3u`（来自配套仓库 `zseagate/iptv-tivimate`）。
-- 规模：**1899 频道 / 47 组**（央视频道、卫视频道、港澳台、新闻、电影、体育、少儿、综艺…）。
+- 规模：**1899 频道 / 47 组**（部署时快照；央视频道、卫视频道、港澳台、新闻、电影、体育、少儿、综艺…）。
+
+> **更新（2026-12-30）**：上游 `zseagate/iptv-tivimate` 的 `playlist/merged.m3u`
+> 已在本地重新跑刷新管线（全量探活 + 录播/循环剔除），当前为 **1044 频道 / 31 组**，
+> 同时同步到 `iptv-tvbox-lowend-android`、`iptv-tvbox-highend-android`、`iptv-live-auto-fetch`。
+> 平板本地文件仍是部署时的 1899 版快照；如需更新，从 `iptv-tivimate/playlist/merged.m3u`
+> 取新清单（或用 `iptv-live-auto-fetch/playlists/live.txt` 直接作 TVBox 格式），
+> 覆盖 `live.txt` / `live.m3u` 后用 `scripts/push_live_sources.ps1 <SERIAL>` 推送。
 - 处理：按 URL + 频道名去重、逐个探测存活、剔除死链（83 条不可解析条目移除）。
 
 ## 两种格式

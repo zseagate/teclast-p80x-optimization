@@ -13,7 +13,7 @@ over USB debugging; no firmware flashing, no root.
 | 项目 | 内容 |
 | --- | --- |
 | 点播 | **TVBox4.1+**（`com.tvbox.android44`）— 暴风资源（MacCMS，HTTPS 直连源） |
-| 直播 | **FongMi 影视 5.9.0**（`com.fongmi.android.tv`）— 本地化直播源（1899 频道 / 47 组） |
+| 直播 | **FongMi 影视 5.9.0**（`com.fongmi.android.tv`）— 本地化直播源（部署时快照 1899 频道 / 47 组；上游 2026-12-30 已刷新为 1044 频道，见 [`docs/02`](docs/02-live-source-localization.md) 更新说明） |
 | 直播源加载 | FongMi **自带服务器 `/file/` 端点**读 `/sdcard/Download/` 本地文件，无需外部回环服务 |
 | 附加应用 | 阿B听书 v1.2.2（B 站有声小说播放器）；COOL Radio（个人电台播放器，公开订阅 <https://cooltv.top/radio_public.json>，见 [`docs/07-cool-radio.md`](docs/07-cool-radio.md)） |
 | 网络 | WiFi 链路不稳定（1↔13Mbps 波动），已诊断定位为物理链路问题，非配置问题 |
@@ -149,8 +149,10 @@ file:///sdcard/Download/live.txt
 
 ## 配套项目
 
-- 直播源清单（`merged.m3u` 1899 频道，含第三方流地址）单独维护在
-  [`zseagate/iptv-tivimate`](https://github.com/zseagate/iptv-tivimate)，**不公开**。
+- 直播源清单（`merged.m3u`，含第三方流地址）单独维护在
+  [`zseagate/iptv-tivimate`](https://github.com/zseagate/iptv-tivimate)（已改为公开仓库；
+  2026-12-30 刷新后为 **1044 频道**，探活+录播剔除，同步产物见 `playlist/merged.m3u`）。
+  本仓库记录的是当时部署到平板的 1899 频道快照，更新源后用 `scripts/push_live_sources.ps1` 重推即可。
 - 方法论来源：[`zseagate/iptv-tvbox-lowend-android`](https://github.com/zseagate/iptv-tvbox-lowend-android)
   （低端 Android 盒子 IPTV 方案）。
 - 本仓库只记录**平板部署与优化过程**（可复现步骤、诊断、脚本），不含直播源清单内容。
